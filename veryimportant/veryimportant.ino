@@ -8,7 +8,7 @@
 #define LCD_ADDR 0x3E
 #define SDA_PIN  21
 #define SCL_PIN  22
-
+n 
 #include <DFRobot_DHT11.h>
 DFRobot_DHT11 DHT;
 #define DHT11_PIN 18
@@ -21,18 +21,18 @@ const char* ssid = "Myphone";
 const char* password = "password";
 
 WebServer server(80);
-  //<iframe width = "560" height ="315" src="https://172.20.10.11:81/stream" frameborder = "0" alt= "camera video stream" allowfullscreen ></iframe>
+  //<iframe width = "560" height ="315" src="https://172.20.10.11:81/stream" frameborder = "0" alt= "camera video stream" allowfullscreen ></iframe> 
 String getTemp() {
-  DHT.read(DHT11_PIN);
+  DHT.read(DHT11_PIN); // getting temp obviuosly
   return String(DHT.temperature);
 }
 
-String getHumi() {
+String getHumi() {  // getting humidity clearly
   DHT.read(DHT11_PIN);
   return String(DHT.humidity);
 }
 void handleRoot() {
-  String message =   homePagePart1  + getTemp() + homePagePart2 + getHumi() + homePagePart3;
+  String message =   homePagePart1  + getTemp() + homePagePart2 + getHumi() + homePagePart3; // so you can see humidity and temp on the webserver
   server.send(200, "text/html", message);
 }
 
@@ -149,27 +149,23 @@ void setup() {
   server.begin();
   Serial.println("HTTP server started");
 
-  Wire.begin(SDA_PIN, SCL_PIN);
-  Wire.setClock(100000);
+  Wire.begin(SDA_PIN, SCL_PIN); // starts communication with I2C .
+  //SDA_PIN (21) — Serial Data, used to transfer data. 
+  //SCL_PIN (22) — Serial Clock, used to synchronise the transfer of data.
+  Wire.setClock(100000); // it ets the I2C clock speed to 100,000 Hz/100 kHz
 
-  pinMode(LED_PIN, OUTPUT);
-  lcdInit();
+  pinMode(LED_PIN, OUTPUT); // sets as output
+  lcdInit(); // calls my function
 
-  lcdSetCursor(0, 0);
-
-
-  lcdSetCursor(0, 1);
-
-
-  Serial.println("LCD initialized");
+  Serial.println("LCD initialized"); // just prints this into serail monitor 
 }
 
 void loop() {
      DHT.read(DHT11_PIN);
-  Serial.print("temp:");
-  Serial.print(DHT.temperature);
-  Serial.print("  humi:");
-  Serial.println(DHT.humidity);
+  Serial.print("temp:"); // prints text
+  Serial.print(DHT.temperature); // prints temp on serial monitor
+  Serial.print("  humi:"); // prtints text
+  Serial.println(DHT.humidity); // prints humi on serial monitor
   delay(1000);
   // Update the second row every second
    Serial.println(distanceSensor.measureDistanceCm());
@@ -185,20 +181,20 @@ void loop() {
     }
 
 
-   char buffer[17];
+   char buffer[17]; // temporarily store the lcd text plus 1 for null character
 
-  snprintf(buffer, sizeof(buffer),"Temp: %d C",DHT.temperature);
+  snprintf(buffer, sizeof(buffer),"Temp: %d C",DHT.temperature); // text stored, prevent overflow, text plus integer value, goes to %d
 
-  lcdSetCursor(0, 0);
+  lcdSetCursor(0, 0); // brings cursor to 0,0 start of first row
 
-  lcdPrint(buffer);
+  lcdPrint(buffer);// prints stored text in buffer to lcd
 
   
-  snprintf(buffer, sizeof(buffer),"Humi: %d %%", DHT.humidity);
+  snprintf(buffer, sizeof(buffer),"Humi: %d %%", DHT.humidity); // overwrites buffer ,text stored, prevent overflow, text plus integer value, goes to %d
 
-  lcdSetCursor(0, 1);
+  lcdSetCursor(0, 1); // brings cursor to 0,1 start of second row
 
-  lcdPrint(buffer);
+  lcdPrint(buffer); // prints stored text in buffer to lcd
 
     server.handleClient();
   delay(2);//allow the cpu to switch to other tasks

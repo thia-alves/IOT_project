@@ -24,6 +24,11 @@ String homePagePart1 = F(R"=====(<!DOCTYPE html>
         color: white;
         align-items: center;
       }
+      .camera {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+}
     h1{
     font: bold;
     font-size: 40px;
@@ -56,7 +61,7 @@ String homePagePart1 = F(R"=====(<!DOCTYPE html>
         <div class="page">
            
      <h2>Live camera feed</h2>
-      <img width="560" height = "315" src="http://172.20.10.11:81/stream" alt= "camera video stream" >
+       <img class="camera" src="http://172.20.10.11:81/stream" alt= "camera video stream" >
 		<table>
         <tr>
           <th>Sensor</th>

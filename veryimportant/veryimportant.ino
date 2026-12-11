@@ -4,11 +4,13 @@
 #include <WebServer.h>
 #include <ESPmDNS.h>
 #include "homepage.h"
+#include "secrets.h"
+#include "ThingSpeak.h" 
 
 #define LCD_ADDR 0x3E
 #define SDA_PIN  21
 #define SCL_PIN  22
-n 
+
 #include <DFRobot_DHT11.h>
 DFRobot_DHT11 DHT;
 #define DHT11_PIN 18
@@ -19,6 +21,10 @@ UltraSonicDistanceSensor distanceSensor(13, 12);
 
 const char* ssid = "Myphone";
 const char* password = "password";
+
+WiFiClient client;
+
+unsigned long lastThingSpeakUpdate = 0;
 
 WebServer server(80);
   //<iframe width = "560" height ="315" src="https://172.20.10.11:81/stream" frameborder = "0" alt= "camera video stream" allowfullscreen ></iframe> 
@@ -136,6 +142,8 @@ void setup() {
   Serial.print("IP address: ");
   Serial.println(WiFi.localIP());
 
+  ThingSpeak.begin(client);
+
   if (MDNS.begin("esp32")) {
     Serial.println("MDNS responder started");
   }
@@ -167,6 +175,28 @@ void loop() {
   Serial.print("  humi:"); // prtints text
   Serial.println(DHT.humidity); // prints humi on serial monitor
   delay(1000);
+
+// Send temperature to ThingSpeak every 20 seconds
+
+if (millis() - lastThingSpeakUpdate >= 20000) {
+
+    if (WiFi.status() == WL_CONNECTED) {
+
+        ThingSpeak.setField(1, DHT.temperature);
+
+        int response = ThingSpeak.writeFields(3616556, "NMUS53P0FDW5DAGE");
+
+        if (response == 200) {
+            Serial.println("Temperature uploaded successfully!");
+        }
+        else {
+            Serial.print("ThingSpeak error: ");
+            Serial.println(response);
+        }
+    }
+
+    lastThingSpeakUpdate = millis();
+}
   // Update the second row every second
    Serial.println(distanceSensor.measureDistanceCm());
     delay(500);
@@ -179,6 +209,8 @@ void loop() {
       digitalWrite(LED_PIN, LOW);
       delay(1000);
     }
+
+  
 
 
    char buffer[17]; // temporarily store the lcd text plus 1 for null character

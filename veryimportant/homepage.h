@@ -70,7 +70,11 @@ String homePagePart1 = F(R"=====(<!DOCTYPE html>
         <tr>
           <td>Temperature</td>
           <td> )=====");
-String homePagePart2 = F(R"=====(</td>
+String homePagePart2 = F(R"=====( </td>
+        </tr>
+        <tr>
+        <td><iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3616556/charts/1?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=Temp&type=line&xaxis=Time"></iframe>
+        </td>
         </tr>
         <tr>
          <td>Degree Cel</td>

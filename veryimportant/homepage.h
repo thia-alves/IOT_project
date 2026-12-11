@@ -77,7 +77,7 @@ String homePagePart2 = F(R"=====( </td>
         </td>
         </tr>
         <tr>
-         <td>Degree Cel</td>
+         <td>Degree Cel </td>
          <td> )=====");
 String homePagePart3 = F(R"=====(</td>
         </tr>

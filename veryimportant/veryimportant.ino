@@ -197,7 +197,7 @@ if (millis() - lastThingSpeakUpdate >= 20000) {
 
     lastThingSpeakUpdate = millis();
 }
-  // Update the second row every second
+  // Update  the second row every second
    Serial.println(distanceSensor.measureDistanceCm());
     delay(500);
     float distance = distanceSensor.measureDistanceCm();
